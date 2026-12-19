@@ -104,4 +104,75 @@ add constraint FK_Loans_Customers
 foreign key (CustomerID)
 references Customers(CustomerID);
 
+insert into Customers (CustomerID, FirstName, LastName, Email, Phone, DateOfBirth)
+values
+(101,"Rahul","Sharma","rahul@gmail.com","9876543210","1998-04-15");
+
+insert into Accounts (AccountID, CustomerID, AccountType, Balance)
+values
+(201,101,"Savings",25000);
+
+insert into Customers (CustomerID, FirstName, LastName, Email, Phone, DateOfBirth)
+value
+(102,"Amit","Patel","amit@gmail.com",9876543211,"1999-05-20"),
+(103,"Priya","Sharma","priya@gmail.com",9876543212,"2000-08-15"),
+(104,"Neha","Verma", "neha@gmail.com",9876543213,"1997-11-10"),
+(105,"Rohan","Kumar","rohan@gmail.com",9876543214,"2001-02-25");
+
+insert into Accounts (AccountID, CustomerID, AccountType, Balance)
+values
+(202,102,"Savings",30000),
+(203,103,"Current",45000),
+(204,104,"Savings",20000),
+(205,105,"Current",50000);
+
+insert into Transactions (TransactionID, TransactionDate, Amount, TransactionType, AccountID)
+values
+(301,"2024-05-01",5000,"Deposit",201),
+(302,"2024-05-02",2000,"Withdrawal",202),
+(303,"2024-05-03",7000,"Deposit",203),
+(304,"2024-05-04",3000,"Withdrawal",204),
+(305,"2024-05-05",10000,"Deposit",205);
+
+insert into Branches (BranchID, BranchName, BranchAddress, BranchPhone)
+value
+(1,"Pune Main Branch","FC Road Pune",9876543210),
+(2,"Mumbai Branch","Andheri Mumbai",9876543211),
+(3,"Delhi Branch","Connaught Place Delhi",9876543212),
+(4,"Nashik Branch","College Road Nashik",9876543213),
+(5,"Nagpur Branch","Dharampeth Nagpur",9876543214);
+
+set SQL_SAFE_UPDATES=0;
+
+update Customers
+set Phone=9999999999
+where CustomerID=101;
+
+select*from Customers
+where CustomerID = 101;
+
+update Customers
+set Email="rahul.sharma@gmail.com"
+where CustomerID = 101;
+
+select*from customers
+where CustomerID =101;
+
+update accounts
+set balance = 30000
+where AccountID = 201;
+
+select*from accounts
+where AccountID = 201;
+
+delete from  Transactions
+Where TransactionID = 302;
+
+select*from transactions;
+
+delete from accounts
+where AccountID = 202;
+
+select*from accounts;
+
 
