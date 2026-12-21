@@ -281,3 +281,108 @@ select TransactionID,Amount, avg(Amount) over() as Avg_Amount from transactions;
 
 select AccountID,Balance, sum(Balance) over (order by AccountID) as Running_Total from accounts; 
 
+select*from Customers 
+where FirstName like "A%";
+
+select*from Customers
+where Email like "%gmail%";
+
+select*from Customers
+where LastName like "%kar";
+
+select*from customers
+where FirstName like "R%";
+
+select*from customers
+where Email like "%yahoo%";
+
+select*from customers
+where LastName like "P%";
+
+select*from Customers
+where Phone like "%99";
+
+select*from Accounts
+where AccountType in ("Savings", "Current");
+
+select*from transactions
+where TransactionType in ("Deposite","Withdrawal");
+
+select*from Customers
+where CustomerID in (101,102,105);
+
+select*from accounts
+where AccountType in ("Saving");
+
+select*from transactions;
+
+select*from transactions
+where TransactionType in ("Payment","Deposit");
+
+select*from customers
+where CustomerID in (103,104);
+
+select*from accounts
+where CustomerID in (101,102,103,104,105);
+
+select*from accounts
+where AccountID in (201,202,203,204,205);
+
+select*From customers
+ORDER BY LastName ASC;
+
+select*from accounts
+order by Balance desc;
+
+select*from transactions
+order by TransactionDate desc;
+
+select*from customers
+order by FirstName Asc;
+
+select*from accounts
+order by AccountType asc;
+
+select*from transactions
+order by Amount desc;
+
+select*from customers
+order by DateOfBirth asc;
+
+select*from accounts
+order by Balance desc
+limit 5;
+
+select*from customers
+limit 3;
+
+select*from transactions
+limit 5 offset 3;
+
+select*from transactions
+order by Amount desc
+limit 3;
+
+select*from customers
+limit 4;
+
+select*from accounts
+limit 3 offset 2;
+
+select*from transactions
+order by TransactionDate desc
+limit 5;
+
+select*from accounts
+where AccountType = "Savings"
+order by Balance desc;
+
+select*from Customers
+where FirstName like 'S%'
+limit 5;
+
+select*from Transactions
+where TransactionType in ('Deposit','Withdrawal')
+order by TransactionDate desc;
+
+
