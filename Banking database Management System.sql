@@ -385,4 +385,82 @@ select*from Transactions
 where TransactionType in ('Deposit','Withdrawal')
 order by TransactionDate desc;
 
+select*from customers;
 
+select firstName, upper(FirstName) as UpperCaseName from customers;
+
+select firstName, lower(FirstName) as lowerCaseName from customers;
+
+select FirstName, length(FirstName) as NameLength from customers;
+
+select FirstName, left(FirstName , 3) as initials from customers;
+
+select FirstName,LastName, concat(FirstName,"-",Lastname) as FullName from customers;
+
+select ROUND(1256.75) as Rounded_Value;
+
+select CEIL(1256.25) as Ceiling_Value;
+
+select FLOOR(1256.75) as Floor_Value;
+
+select ABS(-2500) as Absolute_Value;
+
+select mod(25,4) as Remainder;
+
+select * from customers;
+
+select CURDATE();
+
+select NOW();
+
+select CustomerID,year(DateOfBirth) as BirthYear from customers;
+ 
+select CustomerID, month(DateOfBirth) as BirthMonth from customers;
+
+select CustomerID, DATEDIFF(CURDATE(),DateOfBirth) as Days
+from customers;
+
+select
+    FirstName,
+    DateOfBirth,
+    if(year(DateOfBirth) <= 1995,
+       "Adult",
+       "Young") as Category
+from Customers;
+
+select
+    FirstName,
+    IFNULL(Phone, 'Not Available') as PhoneNumber
+from Customers;
+
+select greatest(
+"2000-09-20",
+"1995-06-18",
+"1997-09-12",
+"1993-11-25"
+) as LatestBirthDate;
+
+select least(
+"2000-09-20",
+"1995-06-18",
+"1997-09-12",
+"1993-11-25"
+) as EarliestBirthDate;
+
+select FirstName,
+NULLIF(FirstName,'Priya') as Result
+from Customers;
+
+select sum(Balance) as total_balance from Accounts;
+
+select avg(Balance) as avgBalance from accounts;
+
+select max(Balance) as Heighest_Balance from accounts;
+
+select min(Balance) as Minimum_BAlance from accounts;
+
+select count(*) as Total_Accounts from accounts;
+
+select AccountType,sum(Balance) as Total_Balance from accounts group by AccountType;
+
+select AccountType,sum(Balance) as Total_Balance from Accounts group by AccountType having sum(Balance) > 25000;
