@@ -464,3 +464,30 @@ select count(*) as Total_Accounts from accounts;
 select AccountType,sum(Balance) as Total_Balance from accounts group by AccountType;
 
 select AccountType,sum(Balance) as Total_Balance from Accounts group by AccountType having sum(Balance) > 25000;
+
+select*from Loans;
+
+
+select*from customers;
+insert into Loans values
+(301, 50000.00,8.50,"2024-01-15","2027-01-15",101),
+(302, 75000.00,9.00,"2024-02-10","2028-02-10",102),
+(303, 100000.00,7.50,"2024-03-05","2029-03-05",103),
+(304, 60000.00,8.75,"2024-04-20","2027-04-20",104),
+(305, 90000.00,9.25,"2024-05-12","2029-05-12",105);
+
+select LoanID,customerID,LoanAmount, rank() over (order by LoanAmount desc) as Loan_rank from Loans;
+
+select LoanID,CustomerID,LoanAmount, dense_rank() over (order by LoanAmount desc) as DenseRank from Loans;
+
+select LoanID,CustomerID,LoanAmount, row_number() over (order by LoanAmount desc) as Row_Numbers from Loans; 
+
+select LoanID,customerID,LoanAmount, row_number() over (partition by customerID order by LoanAmount desc) as Row_Num from Loans;
+
+select LoanID,customerID,LoanAmount, sum(LoanAmount) over (order by LoanAmount desc ) as Running_Total from loans;
+
+select LoanID,customerID,LoanAmount, lag(LoanAmount) over (order by LoanAmount desc) as previous_loan_Amount from loans;
+
+select LoanID,customerID,LoanAmount, lead(LoanAmount) over (order by LoanAmount desc) as Next_loan_Amount from loans;
+
+
