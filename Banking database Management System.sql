@@ -513,5 +513,12 @@ on a.AccountID = t.AccountID
 where a.Balance > 30000
 order by a.Balance desc; 
 
+select avg(Amount) from transactions;
 
+select*from transactions where Amount> (select avg(Amount) from transactions);
 
+select AccountID,AccountType,Balance,CustomerID from Accounts where Balance> (select avg(Balance) From accounts) order by Balance desc;
+
+select AccountID,AccountType,Balance,CustomerID from accounts where AccountID in ( select AccountID from transactions where TransactionType = "Deposit");
+
+select AccountID,AccountType,Balance,CustomerID from Accounts where Balance = (  select max(Balance) from Accounts);
